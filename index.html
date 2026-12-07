@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QCM accident du travail</title>
-<meta name="claude:search" content="Quiz interactif de 5 questions sur les accidents du travail en droit français : délais de déclaration, accident de trajet, indemnités journalières, obligations de l'employeur. On choisit une réponse, la page corrige et explique, puis affiche un score et les points à retenir. Style signalétique de sécurité jaune, noir, vert et rouge, pensé pour être ouvert sur téléphone via un QR code.">
+<meta name="claude:search" content="Quiz interactif sur les accidents du travail en droit français : 5 questions tirées au hasard dans une banque de 20 (délais de déclaration, accident de trajet, indemnités journalières, protections, obligations de l'employeur). On choisit une réponse, la page corrige et explique, puis affiche un score et les points à retenir. Style signalétique de sécurité jaune, noir, vert et rouge, pensé pour téléphone via un QR code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
   <svg class="sign" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 3 61 54H3Z" fill="#f5b700" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round"/><rect x="29" y="20" width="6" height="19" rx="2" fill="#1a1a1a"/><circle cx="32" cy="46" r="3.6" fill="#1a1a1a"/></svg>
   <div>
     <h1>Accident du travail : testez-vous</h1>
-    <p>5 questions, 2 minutes. Une seule bonne réponse par question.</p>
+    <p>5 questions tirées au hasard parmi 20. Une seule bonne réponse par question.</p>
   </div>
 </header>
 
@@ -71,7 +71,6 @@ button{font:inherit;color:inherit}
 .fb h3{font-size:22px;font-weight:700;margin-bottom:4px}
 .fb p{margin:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:18px;padding:0 22px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 <main class="wrap">
@@ -114,7 +113,7 @@ button{font:inherit;color:inherit}
         <div class="tile urg"><span class="big">15 · 18 · 112</span><span>urgences (114 par SMS pour les personnes sourdes ou malentendantes)</span></div>
       </div>
     </div>
-    <div class="row"><button class="btn" id="again">Recommencer le QCM</button></div>
+    <div class="row"><button class="btn" id="again">Nouveau tirage de 5 questions</button></div>
   </section>
 </main>
 
@@ -124,45 +123,119 @@ button{font:inherit;color:inherit}
 </style>
 <footer class="wrap foot">
   <p>Projet BUT Génie Mécanique et Productique · IUT d'Aix-Marseille · À jour : décembre 2026.</p>
-  <p>Sources : Code de la Sécurité sociale (art. L411-1, L411-2, R441-2, L433-1) · Code du travail (art. L1226-9, R4624-31) · service-public.gouv.fr · ameli.fr. Ce QCM informe et ne remplace pas un conseil juridique.</p>
+  <p>Sources : Code de la Sécurité sociale (art. L411-1, L411-2, R441-2, L433-1, L452-1) · Code du travail (art. L1222-9, L1226-9, L4131-1, R4624-31) · Décret n° 2026-501 du 12 juin 2026 · service-public.gouv.fr · ameli.fr. Ce QCM informe et ne remplace pas un conseil juridique.</p>
 </footer>
 
 <script>
 {
-const Q=[
- {q:"Vous vous blessez à l'atelier. Dans quel délai devez-vous prévenir votre employeur ?",
-  o:["Dans les 24 h","Dans les 48 h","Dans la semaine","Seulement si vous êtes en arrêt"],a:0,
+/* Banque de questions : la bonne réponse est toujours écrite en premier dans o, l'ordre est mélangé à l'affichage. */
+const BANK=[
+ {id:1,q:"Vous vous blessez à l'atelier. Dans quel délai devez-vous prévenir votre employeur ?",
+  o:["Dans les 24 h","Dans les 48 h","Dans la semaine","Seulement si vous êtes en arrêt"],
   r:"Délai pour prévenir l'employeur",
   e:"24 h, par tout moyen : oral, téléphone, SMS, mail. Le délai de 48 h est celui de l'employeur pour déclarer l'accident à la CPAM."},
- {q:"En rentrant du travail, vous faites un détour pour voir un ami. Vous avez un accident pendant ce détour. C'est…",
-  o:["Un accident du travail","Un accident de trajet","Ni l'un ni l'autre : ce détour n'est pas couvert"],a:2,
+ {id:2,q:"En rentrant du travail, vous faites un détour pour voir un ami. Vous avez un accident pendant ce détour. C'est…",
+  o:["Non couvert : ce détour est personnel","Un accident du travail","Un accident de trajet"],
   r:"Détour pour motif personnel",
   e:"Un détour reste couvert s'il sert à déposer un enfant (école, garde) ou à un covoiturage régulier. Pour un motif personnel, la protection ne s'applique pas pendant le détour."},
- {q:"Votre employeur ne déclare pas votre accident. Que pouvez-vous faire ?",
-  o:["Rien, c'est sa décision","Le déclarer vous-même à la CPAM, jusqu'à 2 ans après","Porter plainte au commissariat","Attendre la visite médicale de reprise"],a:1,
+ {id:3,q:"Votre employeur ne déclare pas votre accident. Que pouvez-vous faire ?",
+  o:["Le déclarer vous-même à la CPAM, jusqu'à 2 ans après","Rien, c'est sa décision","Porter plainte au commissariat","Attendre la visite médicale de reprise"],
   r:"Employeur qui ne déclare pas",
   e:"Le salarié peut déclarer lui-même l'accident à sa CPAM (ou à la MSA) pendant 2 ans. L'employeur qui ne déclare pas risque une amende."},
- {q:"Vous êtes en arrêt après un accident du travail. Quand commencent les indemnités journalières ?",
-  o:["Après 3 jours de carence","Après 1 mois d'arrêt","Dès le lendemain de l'arrêt","Seulement si l'arrêt dépasse 7 jours"],a:2,
+ {id:4,q:"Vous êtes en arrêt après un accident du travail. Quand commencent les indemnités journalières ?",
+  o:["Dès le lendemain de l'arrêt","Après 3 jours de carence","Après 1 mois d'arrêt","Seulement si l'arrêt dépasse 7 jours"],
   r:"Début des indemnités journalières",
-  e:"Il n'y a pas de jour de carence. Le jour de l'accident est payé par l'employeur. Ensuite : 60 % du salaire journalier jusqu'au 28e jour, puis 80 %."},
- {q:"Un collègue se coupe, un médecin le soigne, mais il n'a pas d'arrêt de travail. L'employeur doit-il déclarer l'accident ?",
-  o:["Non, sans arrêt il n'y a rien à déclarer","Seulement si le salarié le demande","Seulement si la blessure est grave","Oui, dans les 48 h"],a:3,
+  e:"Il n'y a pas de jour de carence. Le jour de l'accident est payé par l'employeur, puis la CPAM verse les indemnités dès le lendemain."},
+ {id:5,q:"Un collègue se coupe, un médecin le soigne, mais il n'a pas d'arrêt de travail. L'employeur doit-il déclarer l'accident ?",
+  o:["Oui, dans les 48 h","Non, sans arrêt il n'y a rien à déclarer","Seulement si le salarié le demande","Seulement si la blessure est grave"],
   r:"Déclaration sans arrêt de travail",
-  e:"La déclaration est obligatoire même sans arrêt de travail et même en cas de doute. Sans déclaration, l'employeur risque jusqu'à 3 750 € d'amende (société)."}
+  e:"La déclaration est obligatoire même sans arrêt de travail et même en cas de doute sur l'origine professionnelle de l'accident."},
+ {id:6,q:"Dans quel délai l'employeur doit-il déclarer un accident du travail à la CPAM ?",
+  o:["48 h, hors dimanches et jours fériés","24 h","1 semaine","1 mois"],
+  r:"Délai de déclaration de l'employeur",
+  e:"48 h après en avoir été informé, sans compter dimanches et jours fériés, en général en ligne sur net-entreprises.fr. Les 24 h sont le délai du salarié pour prévenir l'employeur."},
+ {id:7,q:"Combien représentent les indemnités journalières d'un accident du travail ?",
+  o:["60 % du salaire journalier jusqu'au 28e jour, puis 80 %","50 % du salaire pendant tout l'arrêt","100 % du salaire dès le premier jour","80 % jusqu'au 28e jour, puis 60 %"],
+  r:"Montant des indemnités journalières",
+  e:"60 % du salaire journalier de référence les 28 premiers jours, puis 80 % à partir du 29e jour. Un complément de l'employeur peut s'ajouter selon l'ancienneté et la convention collective."},
+ {id:8,q:"Qui paie la journée pendant laquelle l'accident s'est produit ?",
+  o:["L'employeur, en entier","La CPAM, à 60 %","Personne : c'est un jour de carence","Le salarié doit la rattraper"],
+  r:"Paiement du jour de l'accident",
+  e:"La journée de l'accident reste à la charge de l'employeur. La CPAM prend le relais dès le lendemain."},
+ {id:9,q:"Vous chutez chez vous un jour de télétravail, pendant vos horaires de travail. C'est…",
+  o:["Un accident du travail présumé","Un accident domestique, non couvert","Un accident de trajet"],
+  r:"Accident en télétravail",
+  e:"L'accident survenu sur le lieu de télétravail pendant l'activité est présumé être un accident du travail (art. L1222-9 du Code du travail). En dehors des horaires ou du lieu de télétravail, cette présomption ne joue plus."},
+ {id:10,q:"Le matin, vous déposez votre enfant à la crèche avant d'aller travailler et vous avez un accident sur ce trajet. C'est…",
+  o:["Un accident de trajet","Un accident du travail","Non couvert : c'est un détour"],
+  r:"Détour pour déposer un enfant",
+  e:"Un détour pour déposer un enfant à l'école ou à son lieu de garde reste couvert. C'est un accident de trajet, pris en charge par l'Assurance Maladie comme un accident du travail."},
+ {id:11,q:"Vous faites un détour pour prendre un collègue dans le cadre d'un covoiturage régulier, et un accident survient. C'est…",
+  o:["Un accident de trajet","Non couvert : c'est un détour","Un accident du travail"],
+  r:"Détour pour un covoiturage régulier",
+  e:"La loi (art. L411-2 du Code de la Sécurité sociale) protège le détour rendu nécessaire par un covoiturage régulier."},
+ {id:12,q:"Après un arrêt pour accident du travail, à partir de quelle durée la visite médicale de reprise est-elle obligatoire ?",
+  o:["30 jours d'arrêt","8 jours d'arrêt","3 mois d'arrêt","6 mois d'arrêt"],
+  r:"Visite médicale de reprise",
+  e:"Elle est obligatoire après au moins 30 jours d'arrêt pour accident du travail. Elle a lieu avec le médecin du travail, au plus tard 8 jours après la reprise."},
+ {id:13,q:"Pendant votre arrêt pour accident du travail, votre employeur peut-il vous licencier ?",
+  o:["Non, sauf faute grave ou motif sans lien avec l'accident","Oui, librement","Oui, si l'arrêt dépasse 1 mois","Non, jamais, quoi qu'il arrive"],
+  r:"Licenciement pendant l'arrêt",
+  e:"Le contrat est suspendu et protégé (art. L1226-9 du Code du travail). Un licenciement en dehors de ces deux cas est nul."},
+ {id:14,q:"Un accident de trajet vous protège-t-il contre le licenciement comme un accident du travail ?",
+  o:["Non : cette protection renforcée concerne l'accident du travail","Oui, exactement de la même façon","Oui, mais seulement le premier mois"],
+  r:"Accident de trajet et licenciement",
+  e:"L'accident de trajet est pris en charge comme un accident du travail, mais la protection renforcée contre le licenciement ne s'applique pas. La Cour de cassation l'a confirmé en avril 2026."},
+ {id:15,q:"Un accident arrive à l'atelier pendant les heures de travail. Qui doit prouver qu'il n'est pas lié au travail ?",
+  o:["L'employeur ou la CPAM","Le salarié","Le médecin du travail","Personne, ce n'est jamais contestable"],
+  r:"Présomption d'accident du travail",
+  e:"L'accident survenu au temps et au lieu du travail est présumé professionnel. Pour le contester, il faut prouver une cause totalement étrangère au travail."},
+ {id:16,q:"Une société ne déclare pas un accident du travail. Quelle amende risque-t-elle au maximum ?",
+  o:["3 750 €","150 €","750 €","15 000 €"],
+  r:"Amende pour non-déclaration",
+  e:"Jusqu'à 3 750 € pour une société (personne morale) et jusqu'à 750 € pour un employeur individuel."},
+ {id:17,q:"Une machine présente un danger grave et imminent pour vous. Que pouvez-vous faire ?",
+  o:["Alerter l'employeur et vous retirer de la situation","Continuer et le signaler en fin de journée","Démissionner immédiatement","Réparer la machine vous-même"],
+  r:"Droit de retrait",
+  e:"C'est le droit de retrait (art. L4131-1 du Code du travail). Si vous aviez un motif raisonnable de penser qu'il y avait un danger grave et imminent, aucune sanction ni retenue de salaire n'est possible."},
+ {id:18,q:"Qu'est-ce que la faute inexcusable de l'employeur ?",
+  o:["Il connaissait ou aurait dû connaître le danger, et n'a pas pris les mesures de protection","Un retard dans la déclaration de l'accident","Une erreur sur la fiche de paie","Un accident causé par un autre salarié"],
+  r:"Faute inexcusable",
+  e:"Quand elle est reconnue par la justice, la victime est mieux indemnisée : sa rente est majorée et d'autres préjudices sont réparés."},
+ {id:19,q:"À quoi sert la feuille d'accident remise par l'employeur ?",
+  o:["À être soigné sans avancer les frais","À justifier votre absence auprès des collègues","À calculer une prime","À rien, elle est facultative"],
+  r:"Feuille d'accident",
+  e:"Présentez-la au médecin, au pharmacien et aux autres soignants : les soins liés à l'accident sont pris en charge sans avance de frais."},
+ {id:20,q:"Pour un accident survenu à partir du 1er janvier 2027, pendant combien de temps maximum les indemnités journalières peuvent-elles être versées ?",
+  o:["4 ans","1 an","2 ans","Sans limite de durée"],
+  r:"Durée maximale des indemnités (2027)",
+  e:"Un décret du 12 juin 2026 fixe cette limite à 4 ans. Au-delà, l'incapacité est considérée comme permanente et un autre régime d'indemnisation prend le relais."}
 ];
-const L="ABCD";
+const N=5,L="ABCD",KEY="qcm-at-vus";
 const OK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--grn)"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const KO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--red)"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
 const $=id=>document.getElementById(id);
-let i=0,res=[];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const loadSeen=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const saveSeen=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let seen=loadSeen(),Q=[],i=0,res=[];
+
+/* Tire 5 questions pas encore vues ; quand il en reste moins de 5, on repart de toute la banque. */
+const draw=()=>{
+  let pool=BANK.filter(d=>!seen.includes(d.id));
+  if(pool.length<N){seen=[];pool=BANK.slice()}
+  Q=shuffle(pool).slice(0,N).map(d=>{const o=shuffle(d.o);return {...d,o,a:o.indexOf(d.o[0])}});
+  seen=seen.concat(Q.map(d=>d.id));
+  saveSeen(seen);
+  i=0;res=[];
+};
 
 const prog=()=>{$("prog").innerHTML=Q.map((_,k)=>`<i class="${k<res.length?(res[k]?"ok":"ko"):(k===i?"cur":"")}"></i>`).join("")};
 
 const render=()=>{
   const d=Q[i];
   prog();
-  $("num").textContent=`Question ${i+1} sur ${Q.length}`;
+  $("num").textContent=`Question ${i+1} sur ${N}`;
   $("q").textContent=d.q;
   $("opts").innerHTML=d.o.map((t,k)=>`<button class="opt" type="button" data-k="${k}"><b>${L[k]}</b><span>${t}</span></button>`).join("");
   $("fb").innerHTML="";
@@ -181,7 +254,7 @@ const pick=k=>{
     else b.classList.add("dim");
   });
   $("fb").innerHTML=`<div class="fb ${good?"":"ko"}"><h3>${good?"Bonne réponse":"Mauvaise réponse"}</h3><p>${d.e}</p></div>`;
-  $("next").textContent=i<Q.length-1?"Question suivante":"Voir mon score";
+  $("next").textContent=i<N-1?"Question suivante":"Voir mon score";
   $("next").hidden=false;
   prog();
   $("next").focus();
@@ -191,16 +264,17 @@ const end=()=>{
   const s=res.filter(Boolean).length;
   $("quiz").hidden=true;
   $("end").hidden=false;
-  $("sc").textContent=`${s}/${Q.length}`;
-  $("msg").textContent=s===5?"Parfait : vous avez les bons réflexes.":s>=3?"Bien. Relisez les points ratés ci-dessous.":"À revoir : relisez la fiche mémo et refaites le QCM.";
+  $("sc").textContent=`${s}/${N}`;
+  $("msg").textContent=s===N?"Parfait : vous avez les bons réflexes.":s>=3?"Bien. Relisez les points ratés ci-dessous.":"À revoir : relisez la fiche mémo et refaites le QCM.";
   $("recap").innerHTML=Q.map((d,k)=>`<li>${res[k]?OK:KO}<span><strong>${d.r}</strong> : ${d.o[d.a]}</span></li>`).join("");
   $("end").scrollIntoView({block:"start"});
 };
 
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)pick(+b.dataset.k)});
-$("next").addEventListener("click",()=>{i++;if(i<Q.length){render();$("q").focus()}else end()});
-$("again").addEventListener("click",()=>{i=0;res=[];$("end").hidden=true;$("quiz").hidden=false;render();$("quiz").scrollIntoView({block:"start"});$("q").focus()});
+$("next").addEventListener("click",()=>{i++;if(i<N){render();$("q").focus()}else end()});
+$("again").addEventListener("click",()=>{draw();$("end").hidden=true;$("quiz").hidden=false;render();$("quiz").scrollIntoView({block:"start"});$("q").focus()});
 
+draw();
 render();
 }
 </script>
